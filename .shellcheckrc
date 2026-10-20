@@ -1,0 +1,3 @@
+# Follow the scripts that source tools/lib.sh.
+external-sources=true
+source-path=SCRIPTDIR
