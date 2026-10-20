@@ -1,0 +1,98 @@
+# Eclipse: a GRUB theme
+#
+# Bottom-bar layout: boot entries low-left, a console hint beneath them, and a
+# "Booting N" countdown bottom-right with N in teal. Positions are given as
+# percentages so the layout holds across 3440x1440 / 2560x1440 / 1920x1080.
+#
+# Fonts. Each name must match a font file built from the fonts in fonts/:
+#   "Space Grotesk Regular <n>"           menu entries, labels, terminal
+#   "Space Grotesk Bold <n>"              selected entry
+#   "Chakra Petch SemiBold Regular <n>"   countdown numeral
+#
+# The background image is written next to this file as background.png when the
+# theme is built.
+
+# --- global ------------------------------------------------------------------
+title-text:                 ""
+desktop-image:              "background.png"
+desktop-image-scale-method: "padding"
+desktop-image-h-align:      "center"
+desktop-image-v-align:      "center"
+desktop-color:              "#000000"
+
+terminal-font:   "Space Grotesk Regular 20"
+terminal-left:   "0"
+terminal-top:    "0"
+terminal-width:  "100%"
+terminal-height: "100%"
+terminal-border: "0"
+
+# --- title (big, centered, upper third), disabled for now ----------------
+# Re-enable this block and build its font (Space Grotesk Bold 88) to bring it back.
+# + label {
+#     left  = "0"
+#     top   = "13%"
+#     width = "100%"
+#     align = "center"
+#     font  = "Space Grotesk Bold 88"
+#     color = "#FFFFFF"
+#     text  = "TITLE TEXT"
+# }
+
+# --- boot entry list (low-left) --------------------------------------------
++ boot_menu {
+    left   = "5%+11"
+    top    = "55%"
+    width  = "26%"
+    height = "30%"
+
+    item_height     = 46
+    item_spacing    = 9
+    item_padding    = 46
+    icon_width      = 0
+    icon_height     = 0
+    item_icon_space = 0
+
+    item_font           = "Space Grotesk Regular 26"
+    item_color          = "#8B939C"
+    selected_item_font  = "Space Grotesk Bold 26"
+    selected_item_color = "#F2F5F7"
+
+    # off-white bar left of the highlighted entry only (9-slice pixmap)
+    selected_item_pixmap_style = "select_*.png"
+
+    scrollbar = false
+}
+
+# --- console hint (bottom-left, beneath the menu) --------------------------
++ label {
+    left  = "7%-4"
+    top   = "87%"
+    width = "40%"
+    align = "left"
+    font  = "Space Grotesk Regular 22"
+    color = "#C2C9D0"
+    text  = "Press C for Console or E to Edit"
+}
+
+# --- countdown (bottom-right): "Booting  N" -------------------------------
++ label {
+    left  = "85%"
+    top   = "86%+8"
+    width = "10%"
+    align = "left"
+    font  = "Space Grotesk Regular 22"
+    color = "#C2C9D0"
+    text  = "Booting"
+}
+
++ label {
+    id    = "__timeout__"
+    left  = "91%"
+    top   = "85%"
+    width = "8%"
+    align = "left"
+    font  = "Chakra Petch SemiBold Regular 44"
+    color = "#72B8C6"
+    text  = "%d"
+}

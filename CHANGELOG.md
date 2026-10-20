@@ -10,5 +10,6 @@ and this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 ### Added
 
 - MIT license, Git ignore rules and a README.
+- GRUB theme definition in `src/theme.txt`. The boot menu sits low on the left, a console hint under it and a countdown in the bottom right corner.
 
 [Unreleased]: https://github.com/DevBytAmir/eclipse-grub/commits/main
