@@ -10,3 +10,9 @@ their license texts, into `fonts/`.
 |------|----------|--------|--------|
 | Space Grotesk (Regular, Bold) | menu entries, labels, terminal | Florian Karsten | https://github.com/floriankarsten/space-grotesk |
 | Chakra Petch (SemiBold) | countdown numeral | Cadson Demak | https://github.com/google/fonts/tree/main/ofl/chakrapetch |
+
+## Backgrounds
+
+The two images in `backgrounds/`, `nebula` and `dusk`, are drawn by
+`tools/backgrounds.sh` from seeded noise and shapes. They are original to this
+project and are under its MIT license.
