@@ -7,7 +7,7 @@ Eclipse puts the boot menu low on the left, a short hint under it and the countd
 ## Requirements
 
 - ImageMagick 7, which provides the `magick` command
-- curl
+- Python 3 and curl
 
 ## Backgrounds
 

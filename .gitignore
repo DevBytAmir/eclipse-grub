@@ -6,3 +6,6 @@ Thumbs.db
 
 # Fonts are downloaded by tools/fetch-fonts.sh and are not part of the repository.
 /fonts/
+
+# Python bytecode from the tests.
+__pycache__/

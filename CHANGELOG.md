@@ -14,5 +14,6 @@ and this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 - `tools/fetch-fonts.sh`, which downloads Space Grotesk and Chakra Petch and checks each file against a pinned SHA-256 hash. The fonts are downloaded, not stored in the repository.
 - Font credits in `CREDITS.md`.
 - Two bundled backgrounds, `nebula` and `dusk`, drawn by `tools/backgrounds.sh` from seeded noise and shapes.
+- `tools/scale_theme.py`, which scales the font and menu sizes in `theme.txt`, with tests.
 
 [Unreleased]: https://github.com/DevBytAmir/eclipse-grub/commits/main
