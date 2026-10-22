@@ -2,16 +2,37 @@
 
 **A GRUB theme for any screen size and background, with scripts to build, preview and install it.**
 
-Eclipse puts the boot menu low on the left, a short hint under it and the countdown in the bottom right corner.
+Eclipse puts the boot menu low on the left, a short hint under it and the countdown in the bottom right corner. A build script fits the background and the font sizes to your screen's resolution.
 
 ## Requirements
 
+- GRUB 2 with its font tool, `grub-mkfont` or `grub2-mkfont` (on Fedora it is in `grub2-tools-extra`)
 - ImageMagick 7, which provides the `magick` command
 - Python 3 and curl
 
 ## Backgrounds
 
 Two backgrounds ship in `backgrounds/`: `nebula` and `dusk`. `tools/backgrounds.sh` draws both from seeded noise and shapes with ImageMagick, so they are original to this project.
+
+To use your own image, put it in `assets/source/`, which Git ignores. Its file name without the extension is the name the tools use, so `my-image.jpg` is `my-image`. Your images are listed before the bundled ones, and work best when they are at least as large as the target resolution.
+
+```sh
+mkdir -p assets/source
+cp ~/Pictures/my-image.jpg assets/source/
+tools/build.sh --list
+```
+
+The build crops the image to fill the screen and darkens the left side and the bottom a little, so the menu stays readable. If you have already prepared an image for one resolution, save it as `assets/screen/<resolution>/<name>.png` and the build starts from it instead of the source image.
+
+## Building
+
+```sh
+tools/build.sh                                    # your first image, else dusk, at 3440x1440
+tools/build.sh --background dusk --resolution 1920x1080
+tools/build.sh --font-scale 1.2                   # override the automatic font size
+```
+
+The theme is written to `dist/eclipse/`: `theme.txt`, `background.png`, the fonts in GRUB's `.pf2` format and the images for the selection bar.
 
 ## License
 

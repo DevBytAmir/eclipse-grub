@@ -4,6 +4,12 @@ Thumbs.db
 *.swp
 *~
 
+# Your own background images (see README.md). The bundled ones are in backgrounds/.
+/assets/
+
+# Build output from tools/build.sh.
+/dist/
+
 # Fonts are downloaded by tools/fetch-fonts.sh and are not part of the repository.
 /fonts/
 
