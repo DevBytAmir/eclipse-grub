@@ -41,6 +41,7 @@ The theme is written to `dist/eclipse/`: `theme.txt`, `background.png`, the font
 tools/preview.sh                          # 2560x1440 in a window
 tools/preview.sh --fullscreen
 tools/preview.sh --background dusk --resolution 1920x1080
+tools/preview.sh --screenshot menu.png    # save the menu as a picture and quit
 ```
 
 The preview builds a throwaway rescue ISO with placeholder menu entries and deletes it when QEMU closes. QEMU's display cannot show 3440x1440, so preview at 2560x1440 or smaller.

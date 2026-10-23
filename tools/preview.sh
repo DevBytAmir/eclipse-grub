@@ -15,6 +15,8 @@
 #                           else a bundled one)
 #   -s, --font-scale N      font and layout scale (default: from the resolution)
 #   -f, --fullscreen        start QEMU fullscreen instead of windowed
+#       --screenshot FILE   boot without a window, save the menu as a PNG
+#                           after a few seconds, and quit
 #   -h, --help              show this help and exit
 #
 # In QEMU: Ctrl+Alt+F toggles fullscreen, Ctrl+Alt+G releases the mouse.
@@ -29,6 +31,7 @@ resolution="2560x1440"
 background=""
 font_scale=""
 display_mode="window"
+screenshot=""
 
 while (( $# )); do
     case "$1" in
@@ -36,6 +39,7 @@ while (( $# )); do
         -b|--background) background="${2:?}"; shift 2 ;;
         -s|--font-scale) font_scale="${2:?}"; shift 2 ;;
         -f|--fullscreen) display_mode="fullscreen"; shift ;;
+        --screenshot)    screenshot="${2:?}"; display_mode="headless"; shift 2 ;;
         -h|--help)       usage; exit 0 ;;
         *) die "unknown option: $1 (try --help)" ;;
     esac
@@ -52,6 +56,7 @@ require_background "$background"
 scale="$(font_scale "$resolution" "$font_scale")"
 
 require xorriso qemu-system-x86_64
+[[ -z "$screenshot" ]] || require python3
 mkrescue="$(grub_tool mkrescue)"
 
 width="${resolution%x*}"
@@ -119,7 +124,31 @@ fi
 case "$display_mode" in
     fullscreen) qemu+=(-full-screen) ;;
     window)     qemu+=(-display "gtk,zoom-to-fit=on") ;;
+    headless)   qemu+=(-display none -monitor "unix:$work/monitor,server,nowait") ;;
 esac
+
+if [[ -n "$screenshot" ]]; then
+    step "Booting QEMU without a window (${resolution})"
+    "${qemu[@]}" &
+    qemu_pid=$!
+    # Give GRUB time to load the theme, then save the screen from the QEMU
+    # monitor and quit.
+    sleep 6
+    python3 - "$work/monitor" "$work/screen.ppm" <<'PY'
+import socket, sys, time
+s = socket.socket(socket.AF_UNIX)
+s.connect(sys.argv[1])
+s.sendall(f"screendump {sys.argv[2]}\n".encode())
+time.sleep(1)
+s.sendall(b"quit\n")
+time.sleep(0.5)
+PY
+    wait "$qemu_pid" || true
+    [[ -s "$work/screen.ppm" ]] || die "QEMU did not save a screenshot"
+    magick "$work/screen.ppm" "$screenshot"
+    ok "saved $screenshot"
+    exit 0
+fi
 
 step "Booting QEMU (${resolution}, ${display_mode})"
 info "Ctrl+Alt+F fullscreen, Ctrl+Alt+G release mouse, close the window to quit"
