@@ -2,13 +2,14 @@
 
 **A GRUB theme for any screen size and background, with scripts to build, preview and install it.**
 
-Eclipse puts the boot menu low on the left, a short hint under it and the countdown in the bottom right corner. A build script fits the background and the font sizes to your screen's resolution.
+Eclipse puts the boot menu low on the left, a short hint under it and the countdown in the bottom right corner. A build script fits the background and the font sizes to your screen's resolution, and a preview boots the result in QEMU before anything touches your bootloader.
 
 ## Requirements
 
 - GRUB 2 with its font tool, `grub-mkfont` or `grub2-mkfont` (on Fedora it is in `grub2-tools-extra`)
 - ImageMagick 7, which provides the `magick` command
 - Python 3 and curl
+- For the preview: QEMU (`qemu-system-x86_64`) and xorriso
 
 ## Backgrounds
 
@@ -33,6 +34,16 @@ tools/build.sh --font-scale 1.2                   # override the automatic font 
 ```
 
 The theme is written to `dist/eclipse/`: `theme.txt`, `background.png`, the fonts in GRUB's `.pf2` format and the images for the selection bar.
+
+## Preview
+
+```sh
+tools/preview.sh                          # 2560x1440 in a window
+tools/preview.sh --fullscreen
+tools/preview.sh --background dusk --resolution 1920x1080
+```
+
+The preview builds a throwaway rescue ISO with placeholder menu entries and deletes it when QEMU closes. QEMU's display cannot show 3440x1440, so preview at 2560x1440 or smaller.
 
 ## License
 

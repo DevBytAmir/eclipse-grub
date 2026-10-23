@@ -16,5 +16,6 @@ and this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 - Two bundled backgrounds, `nebula` and `dusk`, drawn by `tools/backgrounds.sh` from seeded noise and shapes.
 - `tools/scale_theme.py`, which scales the font and menu sizes in `theme.txt`, with tests.
 - `tools/build.sh`, which assembles the theme for a background and a resolution. Font and menu sizes scale with the target height, and `--font-scale` overrides them. Your own images in `assets/source/` are listed before the bundled ones. It uses the `grub2-*` or `grub-*` tools, whichever the system has.
+- `tools/preview.sh`, which boots the theme in QEMU with placeholder menu entries. The real bootloader is not touched.
 
 [Unreleased]: https://github.com/DevBytAmir/eclipse-grub/commits/main

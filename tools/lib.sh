@@ -6,7 +6,7 @@
 #     cd "$REPO_ROOT"
 #
 # Provides logging helpers, dependency checks, and the theme assembly functions
-# used by build.sh.
+# used by build.sh and preview.sh.
 
 # --- constants -------------------------------------------------------------------
 
