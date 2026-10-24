@@ -34,4 +34,22 @@ for run in 1 2; do
     cmp "$work/original" "${backups[0]}"
 done
 
-ok "two installs kept one backup, a copy of the original file"
+tools/install.sh --uninstall
+cmp "$work/original" "$GRUB_DEFAULT_FILE"
+[[ ! -e "$theme_dir" ]] || die "uninstall left the theme directory"
+backups=("$GRUB_DEFAULT_FILE.$THEME_NAME.bak."*)
+(( ${#backups[@]} == 0 )) || die "uninstall left a pending backup"
+ok "two installs and an uninstall restored the original file byte for byte"
+
+mkdir -p "$theme_dir"
+cat >"$GRUB_DEFAULT_FILE" <<GRUB
+GRUB_THEME="$theme_dir/theme.txt"
+GRUB_THEME="$GRUB_DIR/themes/other/theme.txt"
+GRUB_TERMINAL_OUTPUT="gfxterm"
+GRUB_GFXMODE="1920x1080,auto"
+GRUB
+sed '1d' "$GRUB_DEFAULT_FILE" >"$work/expected"
+tools/install.sh --uninstall
+cmp "$work/expected" "$GRUB_DEFAULT_FILE"
+[[ ! -e "$theme_dir" ]] || die "uninstall without a backup left the theme directory"
+ok "uninstall without a backup removed only this theme's setting and directory"

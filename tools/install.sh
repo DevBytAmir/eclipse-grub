@@ -14,11 +14,12 @@
 #                           resolution of the connected display, if it can be read)
 #   -s, --font-scale N      font and layout scale (default: from the resolution)
 #   -y, --yes               non-interactive: use the options above and the defaults
+#       --uninstall         remove the theme and restore /etc/default/grub
 #   -h, --help              show this help and exit
 #
 # Changes made:
 #   * <GRUB directory>/themes/<theme-name>/    theme files
-#   * /etc/default/grub (a timestamped backup is kept)
+#   * /etc/default/grub (a timestamped backup is kept until uninstall)
 #         GRUB_TERMINAL_OUTPUT=gfxterm
 #         GRUB_GFXMODE=<chosen>,<fallbacks>,auto
 #         GRUB_THEME=<GRUB directory>/themes/<theme-name>/theme.txt
@@ -29,6 +30,8 @@
 #                       running without root when it points to a non-system file
 #   GRUB_DIR            use a fixture in place of /boot/grub2 or /boot/grub
 #   NO_MKCONFIG=1       skip regenerating grub.cfg
+#
+# Everything is reversible with:  sudo tools/install.sh --uninstall
 
 set -euo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
@@ -117,12 +120,31 @@ set_grub_key() {
     info "${key}=\"${val}\""
 }
 
+# Remove only active GRUB_THEME assignments that point to this installation.
+remove_theme_key() {
+    local lines
+    lines="$(theme="$DEST/theme.txt" awk '
+        /^[[:space:]]*GRUB_THEME[[:space:]]*=/ {
+            value = $0
+            sub(/^[^=]*=[[:space:]]*/, "", value)
+            sub(/[[:space:]]*$/, "", value)
+            path = ENVIRON["theme"]
+            if (value == path || value == "\"" path "\"" || value == "\047" path "\047")
+                print NR "d"
+        }
+    ' "$DEFGRUB")"
+    if [[ -n "$lines" ]]; then
+        sed -i -e "$lines" "$DEFGRUB"
+    fi
+}
+
 # --- parse args --------------------------------------------------------------
 
 background=""
 resolution=""
 font_scale=""
 assume_yes=0
+action="install"
 
 while (( $# )); do
     case "$1" in
@@ -130,6 +152,7 @@ while (( $# )); do
         -r|--resolution) resolution="${2:?}"; shift 2 ;;
         -s|--font-scale) font_scale="${2:?}"; shift 2 ;;
         -y|--yes)        assume_yes=1; shift ;;
+        --uninstall)     action="uninstall"; shift ;;
         -h|--help)       usage; exit 0 ;;
         *) die "unknown option: $1 (try --help)" ;;
     esac
@@ -150,6 +173,33 @@ fi
 shopt -s nullglob
 backups=("${DEFGRUB}.${THEME_NAME}.bak."*)
 shopt -u nullglob
+
+# --- uninstall ---------------------------------------------------------------
+
+if [[ "$action" == "uninstall" ]]; then
+    if (( ${#backups[@]} )); then
+        backup="${backups[0]}"
+        step "Restoring $DEFGRUB"
+        cp -p -- "$backup" "$DEFGRUB"
+        ok "restored from $(basename "$backup")"
+    else
+        remove_theme_key
+        warn "no backup found. GRUB_TERMINAL_OUTPUT and GRUB_GFXMODE were left as-is in $DEFGRUB."
+    fi
+
+    step "Updating $grub_cfg"
+    regenerate_grub_cfg
+
+    step "Removing $DEST"
+    rm -rf -- "$DEST"
+    ok "removed"
+
+    if (( ${#backups[@]} )); then
+        rm -- "${backups[@]}"
+    fi
+    ok "done. Reboot to return to the plain menu."
+    exit 0
+fi
 
 # --- gather choices ----------------------------------------------------------
 
@@ -247,3 +297,4 @@ step "5/5  Updating $grub_cfg"
 regenerate_grub_cfg
 
 ok "installed. Reboot to see it."
+info "revert with:  sudo tools/install.sh --uninstall"

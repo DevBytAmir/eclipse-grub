@@ -74,7 +74,11 @@ The installer:
 3. backs up `/etc/default/grub`, then sets `GRUB_TERMINAL_OUTPUT`, `GRUB_GFXMODE` and `GRUB_THEME`
 4. regenerates `grub.cfg` with `grub2-mkconfig` or `grub-mkconfig`
 
-Running it again replaces the theme and keeps the first backup.
+Running it again replaces the theme and keeps the first backup. To undo everything:
+
+```sh
+sudo tools/install.sh --uninstall
+```
 
 ## License
 
