@@ -18,5 +18,6 @@ and this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 - `tools/build.sh`, which assembles the theme for a background and a resolution. Font and menu sizes scale with the target height, and `--font-scale` overrides them. Your own images in `assets/source/` are listed before the bundled ones. It uses the `grub2-*` or `grub-*` tools, whichever the system has.
 - `tools/preview.sh`, which boots the theme in QEMU with placeholder menu entries. The real bootloader is not touched.
 - `tools/preview.sh --screenshot FILE`, which boots the theme without a window and saves the menu as a PNG.
+- `tools/install.sh`, which installs the theme into `/boot/grub2` or `/boot/grub` and sets it in `/etc/default/grub`. It offers the connected display's resolution, accepts any resolution, and keeps the first backup of `/etc/default/grub`. `tests/test_install.sh` checks it without root.
 
 [Unreleased]: https://github.com/DevBytAmir/eclipse-grub/commits/main

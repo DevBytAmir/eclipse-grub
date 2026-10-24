@@ -6,7 +6,7 @@
 #     cd "$REPO_ROOT"
 #
 # Provides logging helpers, dependency checks, and the theme assembly functions
-# used by build.sh and preview.sh.
+# used by build.sh, preview.sh and install.sh.
 
 # --- constants -------------------------------------------------------------------
 
@@ -14,6 +14,7 @@ REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 readonly REPO_ROOT
 readonly THEME_NAME="eclipse"
 readonly DEFAULT_RES="3440x1440"
+readonly SUPPORTED_RES=("3440x1440" "2560x1440" "1920x1080")
 
 # The sizes in src/theme.txt are written for this height. Other resolutions are
 # scaled from it by their height.
@@ -32,6 +33,7 @@ fi
 step() { printf '%s==>%s %s%s%s\n' "${_c_blue}${_c_bold}" "$_c_reset" "$_c_bold" "$*" "$_c_reset" >&2; }
 info() { printf '    %s%s%s\n' "$_c_dim" "$*" "$_c_reset" >&2; }
 ok()   { printf '  %s✓%s %s\n' "$_c_green"  "$_c_reset" "$*" >&2; }
+warn() { printf '  %s!%s %s\n' "$_c_yellow" "$_c_reset" "$*" >&2; }
 err()  { printf '  %s✗%s %s\n' "$_c_red"    "$_c_reset" "$*" >&2; }
 die()  { err "$*"; exit 1; }
 
@@ -52,6 +54,14 @@ grub_tool() {
     local name="$1"
     command -v "grub2-$name" || command -v "grub-$name" ||
         die "missing required command: grub2-$name or grub-$name"
+}
+
+default_grub_dir() {
+    if [[ -d /boot/grub2 ]]; then
+        printf '%s\n' /boot/grub2
+    else
+        printf '%s\n' /boot/grub
+    fi
 }
 
 # Background images are looked up by name, without the extension: first in

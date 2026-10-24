@@ -16,7 +16,8 @@
 #   -h, --help              show this help and exit
 #
 # The output directory holds theme.txt, background.png, the .pf2 fonts and the
-# selection pixmaps. Copy it to the GRUB directory under themes/<theme-name>/.
+# selection pixmaps. Copy it to the GRUB directory under themes/<theme-name>/, or use
+# tools/install.sh, which does that plus the /etc/default/grub changes.
 
 set -euo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
@@ -59,4 +60,4 @@ for f in "$output"/*.pf2; do
     info "$(basename "$f")  ->  \"$(pf2_name "$f")\""
 done
 
-ok "done. The theme is in ${output}/"
+ok "done. Install with:  sudo tools/install.sh"

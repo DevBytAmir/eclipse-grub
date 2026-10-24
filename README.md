@@ -11,6 +11,18 @@ Eclipse puts the boot menu low on the left, a short hint under it and the countd
 - Python 3 and curl
 - For the preview: QEMU (`qemu-system-x86_64`) and xorriso
 
+## Quick start
+
+```sh
+git clone https://github.com/DevBytAmir/eclipse-grub.git
+cd eclipse-grub
+tools/fetch-fonts.sh                        # download the fonts once
+tools/preview.sh --resolution 1920x1080     # see it in QEMU
+sudo tools/install.sh                       # pick a background and a resolution
+```
+
+The installer offers your display's resolution first, when it can read it. Reboot to see the theme.
+
 ## Backgrounds
 
 Two backgrounds ship in `backgrounds/`: `nebula` and `dusk`. `tools/backgrounds.sh` draws both from seeded noise and shapes with ImageMagick, so they are original to this project.
@@ -45,6 +57,24 @@ tools/preview.sh --screenshot menu.png    # save the menu as a picture and quit
 ```
 
 The preview builds a throwaway rescue ISO with placeholder menu entries and deletes it when QEMU closes. QEMU's display cannot show 3440x1440, so preview at 2560x1440 or smaller.
+
+## Installing
+
+Installing changes GRUB, so it needs root:
+
+```sh
+sudo tools/install.sh
+sudo tools/install.sh --background dusk --resolution 2560x1440 --yes    # no questions
+```
+
+The installer:
+
+1. builds the theme for the background and resolution you chose
+2. copies it to `/boot/grub2/themes/eclipse/` or `/boot/grub/themes/eclipse/`
+3. backs up `/etc/default/grub`, then sets `GRUB_TERMINAL_OUTPUT`, `GRUB_GFXMODE` and `GRUB_THEME`
+4. regenerates `grub.cfg` with `grub2-mkconfig` or `grub-mkconfig`
+
+Running it again replaces the theme and keeps the first backup.
 
 ## License
 
