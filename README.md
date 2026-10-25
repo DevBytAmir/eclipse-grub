@@ -80,6 +80,23 @@ Running it again replaces the theme and keeps the first backup. To undo everythi
 sudo tools/install.sh --uninstall
 ```
 
+## Make targets
+
+Each variable is optional.
+
+```sh
+make fonts                                  # download the fonts
+make build BG=dusk RES=1920x1080            # assemble dist/eclipse
+make preview                                # boot it in QEMU
+sudo make install BG=nebula RES=2560x1440   # install, add YES=1 to skip the questions
+sudo make uninstall                         # remove it again
+make test                                   # the scaling tests and the install test
+make lint                                   # shellcheck the scripts
+make clean                                  # remove dist/
+```
+
+`make test` runs the installer twice and then uninstalls, against a temporary copy of a GRUB settings file, and checks that the file comes back byte for byte. It needs no root and changes nothing on your system.
+
 ## License
 
 MIT, see [LICENSE](LICENSE). The bundled backgrounds are made by `tools/backgrounds.sh` and are under the same license. The fonts are under the SIL Open Font License, see [CREDITS.md](CREDITS.md).
