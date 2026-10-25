@@ -7,6 +7,8 @@ and this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-10-25
+
 ### Added
 
 - MIT license, Git ignore rules and a README.
@@ -24,4 +26,5 @@ and this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 - CI on GitHub Actions: shellcheck and the tests, and a build at three resolutions plus the install test on Fedora and Arch.
 - Features list in the README, with screenshots of both backgrounds taken with `tools/preview.sh --screenshot`.
 
-[Unreleased]: https://github.com/DevBytAmir/eclipse-grub/commits/main
+[Unreleased]: https://github.com/DevBytAmir/eclipse-grub/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/DevBytAmir/eclipse-grub/releases/tag/v1.0.0
