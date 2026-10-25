@@ -15,4 +15,5 @@ their license texts, into `fonts/`.
 
 The two images in `backgrounds/`, `nebula` and `dusk`, are drawn by
 `tools/backgrounds.sh` from seeded noise and shapes. They are original to this
-project and are under its MIT license.
+project and are under its MIT license. The screenshots in `media/` were taken
+with `tools/preview.sh --screenshot`.

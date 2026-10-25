@@ -22,5 +22,6 @@ and this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 - `tools/install.sh --uninstall`, which restores `/etc/default/grub` from the backup and removes the theme. Without a backup it removes only the theme's `GRUB_THEME` line.
 - `Makefile` with targets for fonts, build, preview, install, uninstall, test, lint and clean. `BG`, `RES` and `SCALE` pass through to the scripts, and `YES=1` skips the installer's questions.
 - CI on GitHub Actions: shellcheck and the tests, and a build at three resolutions plus the install test on Fedora and Arch.
+- Features list in the README, with screenshots of both backgrounds taken with `tools/preview.sh --screenshot`.
 
 [Unreleased]: https://github.com/DevBytAmir/eclipse-grub/commits/main

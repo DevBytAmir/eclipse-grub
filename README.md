@@ -1,8 +1,31 @@
+<div align="center">
+
 # Eclipse
 
 **A GRUB theme for any screen size and background, with scripts to build, preview and install it.**
 
+[![CI](https://img.shields.io/github/actions/workflow/status/DevBytAmir/eclipse-grub/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/DevBytAmir/eclipse-grub/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/DevBytAmir/eclipse-grub?style=flat-square)](https://github.com/DevBytAmir/eclipse-grub/releases/latest)
+[![License](https://img.shields.io/github/license/DevBytAmir/eclipse-grub?style=flat-square)](LICENSE)
+
+<img src="media/nebula.webp" alt="The Eclipse boot menu over the bundled nebula background: four entries low on the left, a console hint under them and a countdown in the bottom right" width="900">
+
+</div>
+
 Eclipse puts the boot menu low on the left, a short hint under it and the countdown in the bottom right corner. A build script fits the background and the font sizes to your screen's resolution, and a preview boots the result in QEMU before anything touches your bootloader.
+
+## Features
+
+- **Fits any resolution.** Fonts and menu spacing scale with the screen height, so 1920x1080 gets 0.75 times the sizes used at 1440 pixels high. `--font-scale` sets any size you like.
+- **Two backgrounds included, or use your own.** Drop a `.jpg` or `.png` into `assets/source/` and pick it by name.
+- **Preview first.** `tools/preview.sh` boots the theme in QEMU with example menu entries.
+- **Works with both kinds of GRUB.** It uses the `grub2-*` tools and `/boot/grub2` (Fedora, openSUSE) or the `grub-*` tools and `/boot/grub` (Arch, Debian, Ubuntu), whichever the system has. CI builds it and runs the install test on Fedora and Arch.
+- **Easy to undo.** The installer backs up `/etc/default/grub` first, and `--uninstall` puts it back.
+- **Checked fonts.** The fonts are downloaded rather than stored here, and each file must match a pinned SHA-256 hash.
+
+| Nebula | Dusk |
+| --- | --- |
+| ![Eclipse over the nebula background](media/nebula.webp) | ![Eclipse over the dusk background, layered hills against an evening sky](media/dusk.webp) |
 
 ## Requirements
 
@@ -56,7 +79,7 @@ tools/preview.sh --background dusk --resolution 1920x1080
 tools/preview.sh --screenshot menu.png    # save the menu as a picture and quit
 ```
 
-The preview builds a throwaway rescue ISO with placeholder menu entries and deletes it when QEMU closes. QEMU's display cannot show 3440x1440, so preview at 2560x1440 or smaller.
+The preview builds a throwaway rescue ISO with placeholder menu entries and deletes it when QEMU closes. QEMU's display cannot show 3440x1440, so preview at 2560x1440 or smaller. The screenshots above were taken with `--screenshot`.
 
 ## Installing
 
