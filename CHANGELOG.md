@@ -21,5 +21,6 @@ and this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 - `tools/install.sh`, which installs the theme into `/boot/grub2` or `/boot/grub` and sets it in `/etc/default/grub`. It offers the connected display's resolution, accepts any resolution, and keeps the first backup of `/etc/default/grub`. `tests/test_install.sh` checks it without root.
 - `tools/install.sh --uninstall`, which restores `/etc/default/grub` from the backup and removes the theme. Without a backup it removes only the theme's `GRUB_THEME` line.
 - `Makefile` with targets for fonts, build, preview, install, uninstall, test, lint and clean. `BG`, `RES` and `SCALE` pass through to the scripts, and `YES=1` skips the installer's questions.
+- CI on GitHub Actions: shellcheck and the tests, and a build at three resolutions plus the install test on Fedora and Arch.
 
 [Unreleased]: https://github.com/DevBytAmir/eclipse-grub/commits/main

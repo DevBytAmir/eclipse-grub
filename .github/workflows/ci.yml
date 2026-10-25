@@ -1,0 +1,51 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Shellcheck
+        run: make lint
+      - name: Scaling tests
+        run: python3 -m unittest -v
+
+  build:
+    name: build and install test (${{ matrix.distro }})
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # grub2-* commands and /boot/grub2
+          - distro: fedora
+            image: fedora:latest
+            setup: dnf install -y --setopt=install_weak_deps=False grub2-tools grub2-tools-extra ImageMagick python3 curl make findutils diffutils
+          # grub-* commands and /boot/grub
+          - distro: arch
+            image: archlinux:latest
+            setup: pacman -Syu --noconfirm grub imagemagick python curl make diffutils
+    container: ${{ matrix.image }}
+    steps:
+      - name: Install dependencies
+        run: ${{ matrix.setup }}
+      - uses: actions/checkout@v4
+      - name: Download fonts
+        run: tools/fetch-fonts.sh
+      - name: Build at three resolutions
+        run: |
+          for res in 1920x1080 2560x1440 3440x1440; do
+            tools/build.sh --background nebula --resolution "$res" --output "dist/eclipse-$res"
+            test -s "dist/eclipse-$res/theme.txt"
+            test -s "dist/eclipse-$res/background.png"
+          done
+      - name: Install test
+        run: bash tests/test_install.sh
